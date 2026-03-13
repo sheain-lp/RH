@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>新建审查任务 - RH AI</title>
+    <style>
+        :root { --primary-color: #003366; --accent-color: #0078d4; --bg-light: #f4f7f9; --text-dark: #333; --border-color: #e0e0e0; --card-hover-shadow: 0 10px 25px rgba(0, 51, 102, 0.15); }
+        body { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; margin: 0; background-color: var(--bg-light); color: var(--text-dark); }
+        header { background-color: var(--primary-color); color: white; padding: 1rem 5%; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.5rem; font-weight: bold; cursor: pointer;}
+        .container { max-width: 1100px; margin: 50px auto; padding: 0 20px; }
+        .welcome-section { text-align: center; margin-bottom: 50px; }
+        .welcome-section h1 { color: var(--primary-color); font-size: 2rem; margin-bottom: 10px; }
+        .type-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 25px; margin-bottom: 60px; }
+        .type-card { background: white; border-radius: 12px; padding: 30px 20px; text-align: center; border: 2px solid transparent; cursor: pointer; transition: all 0.3s ease; display: flex; flex-direction: column; align-items: center; position: relative;}
+        .type-card:hover { transform: translateY(-5px); border-color: var(--accent-color); box-shadow: var(--card-hover-shadow); }
+        .icon-box { width: 60px; height: 60px; background: #eef4ff; border-radius: 50%; display: flex; justify-content: center; align-items: center; margin-bottom: 20px; transition: background 0.3s; }
+        .type-card:hover .icon-box { background: var(--accent-color); }
+        .icon-box svg { width: 30px; height: 30px; stroke: var(--accent-color); }
+        .type-card:hover .icon-box svg { stroke: white; }
+        .type-card h3 { margin: 10px 0; color: var(--primary-color); font-size: 1.2rem; }
+        .type-card p { font-size: 0.9rem; color: #777; line-height: 1.5; }
+        .upload-section { background: white; border: 2px dashed var(--border-color); border-radius: 15px; padding: 60px; text-align: center; transition: border-color 0.3s; cursor: pointer;}
+        .upload-section:hover { border-color: var(--accent-color); }
+        .upload-btn { background: var(--primary-color); color: white; padding: 12px 40px; border-radius: 5px; font-weight: bold; display: inline-block; margin-top: 20px; }
+        .tag { background: #e1e8f0; color: var(--primary-color); padding: 2px 8px; border-radius: 4px; font-size: 0.75rem; margin-bottom: 10px; text-transform: uppercase; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo" onclick="window.location.href='index.html'">RH AI</div>
+    <div style="font-size: 0.9rem;">你好，法务主管</div>
+</header>
+
+<div class="container">
+    <div class="welcome-section">
+        <h1>选择合同审查类型</h1>
+        <p>RH AI 将根据不同合同类型的行业惯例和法律基准进行深度扫描</p>
+    </div>
+
+    <div class="type-grid">
+        <div class="type-card" onclick="startReview('工程总承包 (EPC) 合同审查')">
+            <span class="tag">最常用</span>
+            <div class="icon-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M3 7v14M13 3v18M17 7v14M9 9h1M9 13h1M9 17h1"/></svg>
+            </div>
+            <h3>工程总承包 (EPC)</h3>
+            <p>审查设计、采购、施工全链条风险，关注总价包干与调价条款。</p>
+        </div>
+
+        <div class="type-card" onclick="startReview('专业/劳务分包协议审查')">
+            <div class="icon-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 7a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <h3>专业/劳务分包</h3>
+            <p>重点审查资质合规、安全责任划分、农民工工资保证金条款。</p>
+        </div>
+
+        <div class="type-card" onclick="startReview('材料设备采购合同审查')">
+            <div class="icon-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg>
+            </div>
+            <h3>材料设备采购</h3>
+            <p>识别验收标准、供货周期赔偿、质量质保金返还比例。</p>
+        </div>
+
+        <div class="type-card" onclick="startReview('咨询/勘察/设计合同审查')">
+            <div class="icon-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+            </div>
+            <h3>咨询/勘察/设计</h3>
+            <p>侧重知识产权保护、成果交付节点、变更设计费计算依据。</p>
+        </div>
+    </div>
+
+    <div class="welcome-section">
+        <h2>或者，直接上传合同文件</h2>
+        <p>AI 将自动识别合同类型</p>
+    </div>
+
+    <div class="upload-section" onclick="startReview('本地上传文件_AI自动审查')">
+        <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="#ccc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/>
+        </svg>
+        <p style="margin-top: 20px; font-size: 1.1rem;">拖拽合同文件至此，或点击下方按钮</p>
+        <div class="upload-btn">选择本地文件</div>
+        <p class="tag" style="display:inline-block; margin-top:15px; background:none; color:#999;">支持 .doc, .docx, .pdf 格式</p>
+    </div>
+</div>
+
+<script>
+    // 页面传参魔法：保存用户选择的合同类型并跳转
+    function startReview(docName) {
+        localStorage.setItem('currentDocName', docName);
+        window.location.href = 'workspace.html';
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>工作台 - RH AI</title>
+    <style>
+        :root { --primary-color: #003366; --accent-color: #0078d4; --bg-light: #f4f7f9; --bg-dark-panel: #283747; --text-dark: #333; --text-light: #ffffff; --border-color: #e0e0e0; --red-warning: #e74c3c; --orange-alert: #f39c12; --green-safe: #2ecc71; --active-item-bg: rgba(255, 255, 255, 0.1); --hover-item-bg: rgba(255, 255, 255, 0.05); }
+        body { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; margin: 0; padding: 0; background-color: var(--bg-light); color: var(--text-dark); overflow: hidden; }
+        header { background-color: var(--primary-color); color: var(--text-light); padding: 0.8rem 20px; display: flex; align-items: center; box-shadow: 0 2px 5px rgba(0,0,0,0.1); position: relative; z-index: 1000; }
+        .header-logo { font-size: 1.5rem; font-weight: bold; margin-right: 30px; letter-spacing: 1px; cursor: pointer; }
+        .header-title { font-size: 1.1rem; opacity: 0.9; }
+        .main-workspace { display: flex; height: calc(100vh - 55px); }
+        .left-panel { width: 280px; background-color: var(--bg-dark-panel); color: var(--text-light); flex-shrink: 0; box-shadow: 2px 0 5px rgba(0,0,0,0.1); display: flex; flex-direction: column; overflow-y: auto; }
+        .panel-section-title { padding: 15px 20px 10px; font-size: 0.9rem; color: rgba(255, 255, 255, 0.6); border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+        .problem-list { list-style: none; padding: 0; margin: 0; flex-grow: 1; }
+        .problem-item { padding: 12px 20px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); cursor: pointer; transition: background-color 0.2s; }
+        .problem-item:hover { background-color: var(--hover-item-bg); }
+        .problem-item.active { background-color: var(--active-item-bg); border-left: 3px solid var(--accent-color); padding-left: 17px; }
+        .problem-type { font-size: 0.8rem; opacity: 0.7; margin-bottom: 5px; }
+        .problem-text { font-size: 0.95rem; font-weight: 500; line-height: 1.4; }
+        .problem-level { display: inline-block; padding: 3px 8px; border-radius: 4px; font-size: 0.75rem; margin-top: 8px; font-weight: bold; color: white; }
+        .level-high { background-color: var(--red-warning); } .level-medium { background-color: var(--orange-alert); } .level-low { background-color: var(--green-safe); }
+        .central-panel { flex-grow: 1; background-color: white; display: flex; flex-direction: column; overflow: hidden; }
+        .document-toolbar { background-color: #f0f2f5; padding: 8px 20px; border-bottom: 1px solid var(--border-color); display: flex; align-items: center; justify-content: space-between; }
+        .toolbar-group button { background: none; border: 1px solid var(--border-color); padding: 6px 12px; margin-right: 5px; border-radius: 4px; cursor: pointer; color: var(--text-dark); font-size: 0.9rem; transition: background-color 0.2s; }
+        .toolbar-group button:hover { background-color: #e6e8eb; }
+        .toolbar-group button.active { background-color: var(--accent-color); color: var(--text-light); border-color: var(--accent-color); }
+        .document-viewer { flex-grow: 1; padding: 20px 40px; overflow-y: auto; font-size: 1rem; line-height: 1.8; color: #333; max-width: 800px; margin: 0 auto; box-shadow: 0 0 10px rgba(0,0,0,0.05) inset; background-image: linear-gradient(to bottom, #fcfcfc 0%, #ffffff 100%); }
+        .doc-section-title { font-size: 1.3rem; font-weight: bold; margin-top: 30px; margin-bottom: 15px; color: var(--primary-color); }
+        .doc-paragraph { margin-bottom: 1em; text-indent: 2em; }
+        .highlight-warning { background-color: rgba(231, 76, 60, 0.2); padding: 2px 0; border-bottom: 1px dashed var(--red-warning); cursor: pointer; }
+        .highlight-medium { background-color: rgba(243, 156, 18, 0.2); padding: 2px 0; border-bottom: 1px dashed var(--orange-alert); cursor: pointer; }
+        .highlight-info { background-color: rgba(52, 152, 219, 0.1); padding: 2px 0; border-bottom: 1px dashed #3498db; cursor: pointer; }
+        .right-panel { width: 300px; background-color: var(--bg-light); flex-shrink: 0; box-shadow: -2px 0 5px rgba(0,0,0,0.05); display: flex; flex-direction: column; border-left: 1px solid var(--border-color); overflow-y: auto; }
+        .right-panel-tab { display: flex; border-bottom: 1px solid var(--border-color); background-color: #f8f9fa; }
+        .right-panel-tab button { flex: 1; padding: 12px 10px; border: none; background: none; cursor: pointer; font-size: 0.95rem; color: var(--text-dark); border-bottom: 2px solid transparent; transition: border-bottom 0.2s; }
+        .right-panel-tab button.active { color: var(--accent-color); border-bottom-color: var(--accent-color); font-weight: bold; }
+        .right-panel-content { padding: 20px; flex-grow: 1; }
+        .setting-group { margin-bottom: 25px; } .setting-group h4 { color: var(--primary-color); margin-top: 0; margin-bottom: 15px; font-size: 1.05rem; }
+        .setting-item { margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; font-size: 0.9rem; } .setting-item label { flex-grow: 1; } .setting-item select, .setting-item input[type="checkbox"] { margin-left: 10px; padding: 5px; border: 1px solid var(--border-color); border-radius: 4px; }
+        .button-primary { background-color: var(--accent-color); color: white; border: none; padding: 10px 15px; border-radius: 4px; cursor: pointer; font-size: 1rem; width: 100%; margin-top: 20px; transition: background-color 0.2s; }
+        .button-primary:hover { background-color: #005ea6; }
+
+        /* 右下角悬浮聊天 CSS */
+        #chat-trigger-btn { position: fixed; bottom: 30px; right: 30px; width: 60px; height: 60px; background-color: #003366; border-radius: 50%; display: flex; justify-content: center; align-items: center; cursor: pointer; box-shadow: 0 4px 15px rgba(0,0,0,0.3); z-index: 2000; transition: transform 0.3s ease; }
+        #chat-trigger-btn:hover { transform: scale(1.1); }
+        .notification-dot { position: absolute; top: 0; right: 0; width: 12px; height: 12px; background-color: #e74c3c; border-radius: 50%; border: 2px solid white; }
+        #chat-window { position: fixed; bottom: 100px; right: 30px; width: 350px; height: 500px; background: white; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); display: flex; flex-direction: column; overflow: hidden; z-index: 2000; transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .chat-window-hidden { opacity: 0; transform: translateY(20px) scale(0.8); pointer-events: none; }
+        .chat-window-header { background: #003366; color: white; padding: 15px; display: flex; justify-content: space-between; align-items: center; font-weight: bold; }
+        .bot-mini-avatar { width: 24px; height: 24px; background: #0078d4; border-radius: 4px; font-size: 0.7rem; display: flex; justify-content: center; align-items: center; }
+        .chat-window-messages { flex: 1; padding: 15px; overflow-y: auto; background: #f8f9fa; display: flex; flex-direction: column; gap: 15px; }
+        .chat-time { text-align: center; font-size: 0.7rem; color: #999; margin-bottom: 5px; }
+        .mini-msg { max-width: 85%; } .mini-msg-ai { align-self: flex-start; } .mini-msg-user { align-self: flex-end; }
+        .mini-bubble { padding: 10px 12px; border-radius: 8px; font-size: 0.85rem; line-height: 1.5; }
+        .mini-msg-ai .mini-bubble { background: #e8f0fe; color: #333; border: 1px solid #d1e3ff; } .mini-msg-user .mini-bubble { background: #003366; color: white; }
+        .chat-window-input { padding: 15px; border-top: 1px solid #eee; display: flex; gap: 10px; }
+        #chat-input { flex: 1; border: 1px solid #ddd; border-radius: 4px; padding: 8px; outline: none; }
+        #send-msg { background: #003366; color: white; border: none; padding: 5px 12px; border-radius: 4px; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-logo" onclick="window.location.href='index.html'">RH AI</div>
+        <div class="header-title" id="dynamic-title">《XX新城综合体项目施工合同》</div>
+    </header>
+
+    <div class="main-workspace">
+        <div class="left-panel">
+            <div class="panel-section-title">AI 审查报告概览 (26项)</div>
+            <ul class="problem-list">
+                <li class="problem-item active">
+                    <div class="problem-type">支付风险</div>
+                    <div class="problem-text">预付款比例低于法定最低标准，不利于施工方现金流。</div>
+                    <div class="problem-level level-high">高风险</div>
+                </li>
+                <li class="problem-item">
+                    <div class="problem-type">工期风险</div>
+                    <div class="problem-text">工期延误违约金计算方式单方偏重，承包方风险过高。</div>
+                    <div class="problem-level level-high">高风险</div>
+                </li>
+                <li class="problem-item">
+                    <div class="problem-type">条款缺失</div>
+                    <div class="problem-text">未明确材料价格波动时的调整机制，存在潜在成本风险。</div>
+                    <div class="problem-level level-medium">中风险</div>
+                </li>
+            </ul>
+        </div>
+
+        <div class="central-panel">
+            <div class="document-toolbar">
+                <div class="toolbar-group">
+                    <button>&#8634; 撤销</button> <button>&#8635; 重做</button>
+                    <button class="active">🔍 审查模式</button> <button>✏️ 编辑模式</button>
+                </div>
+                <div class="toolbar-group">
+                    <button>📂 文件</button> <button>💾 保存</button> <button>🖨️ 打印</button>
+                </div>
+            </div>
+            <div class="document-viewer">
+                <h2 style="text-align: center; color: var(--primary-color);" id="doc-main-title">建设工程施工合同</h2>
+                <h3 style="text-align: center; margin-bottom: 40px;">（示范文本）</h3>
+
+                <div class="doc-section-title">第一章 合同协议书</div>
+                <p class="doc-paragraph">根据《中华人民共和国民法典》及相关法律法规，遵循平等、自愿、公平和诚实信用的原则，订立本合同。</p>
+
+                <div class="doc-section-title">第四章 合同工期</div>
+                <p class="doc-paragraph">因发包人原因导致工期延误的，工期可相应顺延，但<span class="highlight-warning">承包人无权要求工期延误补偿。</span></p>
+
+                <div class="doc-section-title">第五章 合同价款与支付</div>
+                <p class="doc-paragraph">本合同为固定总价合同，<span class="highlight-medium">工程量清单以外的新增工程，按实际发生工程量结算。</span></p>
+                <p class="doc-paragraph"><span class="highlight-warning">发包人不予支付预付款。</span>进度款按月支付。</p>
+            </div>
+        </div>
+
+        <div class="right-panel">
+            <div class="right-panel-tab">
+                <button class="active">⚙️ 审查设置</button>
+                <button>📊 统计分析</button>
+            </div>
+            <div class="right-panel-content">
+                <div class="setting-group">
+                    <h4>审查参数</h4>
+                    <div class="setting-item">
+                        <label>审查模式：</label>
+                        <select><option>以承包人立场</option><option>以发包人立场</option></select>
+                    </div>
+                </div>
+                <button class="button-primary">重新审查</button>
+                <button class="button-primary" style="background-color: #34495e;">导出报告</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="rh-ai-chat-wrapper">
+        <div id="chat-window" class="chat-window-hidden">
+            <div class="chat-window-header">
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <div class="bot-mini-avatar">RH</div> <span>RH 业务专家助手</span>
+                </div>
+                <button id="close-chat" style="background:none; border:none; color:white; cursor:pointer; font-size:1.2rem;">×</button>
+            </div>
+            <div class="chat-window-messages" id="chat-messages-container">
+                <div class="chat-time">系统已连接：知识库 RAG 模式</div>
+                <div class="mini-msg mini-msg-ai"><div class="mini-bubble">您好！我是 RH AI 助手，正在实时监控您的合同审查进度。有什么我可以帮您的？</div></div>
+            </div>
+            <div class="chat-window-input">
+                <input type="text" id="chat-input" placeholder="输入问题...">
+                <button id="send-msg">发送</button>
+            </div>
+        </div>
+        <div id="chat-trigger-btn">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            </svg>
+            <div class="notification-dot"></div>
+        </div>
+    </div>
+
+<script>
+    // 读取上传页传过来的名称并更新界面
+    window.onload = function() {
+        const docName = localStorage.getItem('currentDocName');
+        if(docName) {
+            document.getElementById('dynamic-title').innerText = `《${docName}》`;
+            document.getElementById('doc-main-title').innerText = docName;
+        }
+    }
+
+    // 聊天窗口逻辑
+    const triggerBtn = document.getElementById('chat-trigger-btn');
+    const chatWindow = document.getElementById('chat-window');
+    const closeBtn = document.getElementById('close-chat');
+    const sendBtn = document.getElementById('send-msg');
+    const inputField = document.getElementById('chat-input');
+    const container = document.getElementById('chat-messages-container');
+
+    triggerBtn.onclick = () => chatWindow.classList.toggle('chat-window-hidden');
+    closeBtn.onclick = () => chatWindow.classList.add('chat-window-hidden');
+
+    function sendMessage() {
+        const text = inputField.value.trim();
+        if (!text) return;
+        container.innerHTML += `<div class="mini-msg mini-msg-user"><div class="mini-bubble">${text}</div></div>`;
+        inputField.value = '';
+        container.scrollTop = container.scrollHeight;
+        setTimeout(() => {
+            container.innerHTML += `<div class="mini-msg mini-msg-ai"><div class="mini-bubble">正在通过知识库检索关于“${text}”的条款依据...</div></div>`;
+            container.scrollTop = container.scrollHeight;
+        }, 800);
+    }
+    sendBtn.onclick = sendMessage;
+    inputField.onkeypress = (e) => { if (e.key === 'Enter') sendMessage(); };
+</script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RH - AI 建筑施工合同审查系统</title>
+    <style>
+        :root {
+            --primary-color: #003366;
+            --accent-color: #0078d4;
+            --bg-light: #f4f7f9;
+            --text-dark: #333;
+            --border-color: #e0e0e0;
+        }
+        body { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; margin: 0; padding: 0; background-color: var(--bg-light); color: var(--text-dark); line-height: 1.6; }
+        header { background-color: var(--primary-color); color: white; padding: 1rem 5%; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .logo { font-size: 1.8rem; font-weight: bold; letter-spacing: 2px; cursor: pointer; }
+        nav a { color: white; text-decoration: none; margin-left: 20px; font-size: 0.9rem; opacity: 0.8; transition: opacity 0.2s; }
+        nav a:hover { opacity: 1; }
+        .hero { background: linear-gradient(135deg, #003366 0%, #0056b3 100%); color: white; padding: 60px 5%; text-align: center; }
+        .hero h1 { font-size: 2.5rem; margin-bottom: 20px; }
+        .hero p { font-size: 1.1rem; opacity: 0.9; max-width: 800px; margin: 0 auto 30px; }
+        .start-btn { background-color: var(--accent-color); color: white; padding: 12px 30px; border-radius: 25px; text-decoration: none; font-size: 1.1rem; font-weight: bold; transition: background 0.3s; display: inline-block; }
+        .start-btn:hover { background-color: #005ea6; }
+        .container { width: 90%; max-width: 1200px; margin: -40px auto 40px; }
+        .feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+        .card { background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); transition: transform 0.3s; }
+        .card:hover { transform: translateY(-5px); }
+        .card h3 { color: var(--primary-color); margin-top: 0; border-left: 4px solid var(--accent-color); padding-left: 15px; }
+        .section-title { text-align: center; margin: 60px 0 30px; color: var(--primary-color); }
+        .process-flow { display: flex; justify-content: space-between; background: white; padding: 40px; border-radius: 8px; text-align: center; flex-wrap: wrap; gap: 20px;}
+        .step { flex: 1; min-width: 150px; position: relative; }
+        .step-num { background: var(--accent-color); color: white; width: 30px; height: 30px; border-radius: 50%; display: inline-block; line-height: 30px; margin-bottom: 10px; }
+        .contract-list { width: 100%; background: white; border-collapse: collapse; margin-top: 20px; border-radius: 8px; overflow: hidden; }
+        .contract-list th, .contract-list td { padding: 15px; text-align: left; border-bottom: 1px solid var(--border-color); }
+        .contract-list th { background-color: #f8f9fa; color: var(--primary-color); }
+        .status { padding: 4px 8px; border-radius: 4px; font-size: 0.8rem; }
+        .status-danger { background: #ffebee; color: #c62828; }
+        .status-success { background: #e8f5e9; color: #2e7d32; }
+        footer { text-align: center; padding: 40px; color: #666; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo" onclick="window.location.href='index.html'">RH AI</div>
+    <nav>
+        <a href="index.html">首页</a>
+        <a href="workspace.html">最近审查</a>
+        <a href="chat.html">AI问答</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>RH 智能建筑施工合同审查系统</h1>
+    <p>深度结合建筑行业法律法规与工程实践，利用人工智能技术实现秒级合同风险扫描与专业条款修改建议。</p>
+    <a href="upload.html" class="start-btn">新建审查任务 →</a>
+</section>
+
+<div class="container">
+    <div class="feature-grid">
+        <div class="card">
+            <h3>形式逻辑与完备性校验</h3>
+            <p>基于《民法典》及《建设工程施工合同示范文本》，自动识别合同中缺失的法定条款及不合规表述。</p>
+        </div>
+        <div class="card">
+            <h3>实质风险与指引偏离分析</h3>
+            <p>针对工期索赔、工程款支付、违约金陷阱、分包限制等关键经营风险进行精准预警。</p>
+        </div>
+        <div class="card">
+            <h3>智能修订与谈判</h3>
+            <p>根据施工方或发包方立场，一键生成平衡风险后的推荐条款文本。</p>
+        </div>
+    </div>
+
+    <h2 class="section-title">审查工作流</h2>
+    <div class="process-flow">
+        <div class="step">
+            <div class="step-num">1</div>
+            <h4>上传合同</h4>
+            <p>支持PDF/Word</p>
+        </div>
+        <div class="step">
+            <div class="step-num">2</div>
+            <h4>AI 深度解析</h4>
+            <p>提取50+维度数据</p>
+        </div>
+        <div class="step">
+            <div class="step-num">3</div>
+            <h4>风险评估</h4>
+            <p>多级预警分析</p>
+        </div>
+        <div class="step">
+            <div class="step-num">4</div>
+            <h4>生成报告</h4>
+            <p>导出审查意见书</p>
+        </div>
+    </div>
+
+    <h2 class="section-title">最近审查记录</h2>
+    <table class="contract-list">
+        <thead>
+            <tr>
+                <th>合同名称</th>
+                <th>类型</th>
+                <th>审查时间</th>
+                <th>风险等级</th>
+                <th>操作</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>XX新城综合体一标段施工合同.docx</td>
+                <td>总承包合同</td>
+                <td>今天</td>
+                <td><span class="status status-danger">高风险 (12项)</span></td>
+                <td><a href="workspace.html" style="color: var(--accent-color); text-decoration: none;">查看报告</a></td>
+            </tr>
+            <tr>
+                <td>东部产业园地基处理劳务分包协议.pdf</td>
+                <td>专业分包</td>
+                <td>昨天</td>
+                <td><span class="status status-success">低风险 (2项)</span></td>
+                <td><a href="workspace.html" style="color: var(--accent-color); text-decoration: none;">查看报告</a></td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<footer>&copy; 2026 RH AI 建筑科技版权所有 | 专业、高效、严谨的工程法务助手</footer>
+
+</body>
+</html>
